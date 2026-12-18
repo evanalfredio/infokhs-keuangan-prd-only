@@ -427,25 +427,24 @@ Perbandingan berikut disusun berdasarkan fakta yang diamati langsung pada kedua 
 | **Konsistensi warna dan tipografi** | Menggunakan CSS custom properties pada `:root` (mode terang saja) dan `tabular-nums` di `public/assets/style.css`, namun masih terdapat beberapa nilai warna hex *hardcoded* pada aturan komponen (`#ffffff`, `#f87171`, `#fffafa`, `#e7b5b7`, dll.); target sentuh `36px` (desktop) dan `44px` (`pointer: coarse`) | Mengacu pada `DESIGN-SYSTEM.md` dengan token `:root` dan `[data-theme="dark"]` (0 warna hex/rgb *hardcoded* di luar blok token pada `public/assets/style.css` sesuai audit kode di `README.md`), `tabular-nums`, dan target sentuh `>= 44px` |
 | **Penanganan state kosong dan galat** | Menangani state kosong pada `bayar.php`, `instruksi.php`, `status.php`, `riwayat.php`, serta galat CSRF, validasi input, dan konfigurasi/koneksi DB pada `app/bootstrap.php`; belum memiliki state loading tombol JS atau penguncian tombol lanjut sebelum pilihan terisi | Seluruh 6 layar memiliki penanganan state kosong, memuat (*loading* via `data-refresh-form`), berhasil, dan galat dengan teks baku mengacu pada `INTERACTION-SPEC.md`, termasuk tombol `#lanjutBtn` nonaktif di `bayar.php` sebelum tagihan & kanal dipilih |
 | **Keterbacaan penjelasan sisa tagihan** | Menampilkan 3 kartu angka (`Total Tagihan`, `Sudah Dibayar`, `Sisa / Kekurangan Pembayaran`) beserta deskripsi singkat tiap angka dan kotak formula `Total Tagihan − Sudah Dibayar = Sisa` di `keuangan.php` | Menampilkan 3 baris ringkasan (`Total Tagihan`, `Sudah Dibayar (Tercatat)`, `Sisa / Kekurangan Pembayaran`), penjelasan rumus singkat, serta tombol *"Cara hitung & arti angka"* yang membuka *Bottom Sheet Info* di `keuangan.php` |
-| **Kepatuhan terhadap acceptance criteria** | 13 kebutuhan fungsional (`FR-01` s.d. `FR-13`) terimplementasi di kode PHP/SQL/CSS/JS, namun belum diuji *runtime* PHP/MySQL maupun uji *usability* ke 5 peserta (`AC-1.1` s.d. `AC-7.2` belum diuji *runtime*) | 15 kriteria fungsional (`AC-1.1` s.d. `AC-7.2`) tercatat lulus audit statis kode pada `README.md` repo tersebut, sedangkan uji *usability* (`UT-01` s.d. `UT-10`) dan eksekusi *runtime* PHP/MySQL ditandai **Belum Diuji Runtime** |
-| **Jumlah iterasi atau perbaikan yang dibutuhkan** | tidak diukur (1 commit awal `cc410d5` tanpa catatan jumlah iterasi perbaikan) | tidak diukur (tidak ada riwayat commit atau catatan jumlah iterasi perbaikan) |
+| **Kepatuhan terhadap acceptance criteria** | 13 kebutuhan fungsional (`FR-01` s.d. `FR-13`) terimplementasi di kode PHP/SQL/CSS/JS; aplikasi berjalan di hosting PHP gratis (`http://infokhs-keuangan-prd-only.free.nf/public/`), namun uji *usability* ke 5 peserta (`AC-1.1` s.d. `AC-7.2`) belum dilakukan | 15 kriteria fungsional (`AC-1.1` s.d. `AC-7.2`) tercatat lulus audit statis kode pada `README.md` repo tersebut dan aplikasi berjalan di hosting PHP gratis (`http://infokhs-keuangan-prd-ux.nichesite.org/public/`), sedangkan uji *usability* (`UT-01` s.d. `UT-10`) belum dilakukan |
+| **Jumlah iterasi atau perbaikan yang dibutuhkan** | tidak diukur (belum ada pencatatan jumlah iterasi perbaikan) | tidak diukur (belum ada pencatatan jumlah iterasi perbaikan) |
 | **Waktu pengerjaan** | tidak diukur | tidak diukur |
 
 ### Tangkapan Layar Berdampingan
 
 | PRD only (`nfokhs-keuangan-prd-only`) | PRD + UX Skill (`infokhs-keuangan-prd-ux`) |
 | :---: | :---: |
-| *Tangkapan layar belum tersedia (belum ada berkas gambar di repositori dan PHP/MySQL tidak terpasang di lingkungan lokal untuk menjalankan aplikasi).* | *Tangkapan layar belum tersedia (belum ada berkas gambar di repositori dan PHP/MySQL tidak terpasang di lingkungan lokal untuk menjalankan aplikasi).* |
+| ![Tampilan Mobile PRD Only](docs/screenshots/prd-only.png) | ![Tampilan Mobile PRD + UX Skill](docs/screenshots/prd-ux.png) |
 
 ### Kesimpulan
 
-Berdasarkan fakta pada kedua repositori, baik pendekatan **PRD only** maupun **PRD + UX Skill** menghasilkan aplikasi PHP native dengan jumlah layar yang sama (6 halaman) dan perhitungan keuangan terpusat, namun pendekatan **PRD + UX Skill** menghasilkan 5 dokumen spesifikasi tambahan yang merinci token desain mode terang/gelap, perilaku state interaksi (termasuk *loading* dan tombol nonaktif), serta daftar pemeriksaan *acceptance criteria* yang terdokumentasi sehingga lebih mudah diaudit secara konsisten sebelum pengujian *runtime*.
+Berdasarkan fakta pada kedua repositori dan tampilan berjalan di layar ponsel, baik pendekatan **PRD only** maupun **PRD + UX Skill** menghasilkan aplikasi PHP native dengan jumlah layar yang sama (6 halaman) dan perhitungan keuangan terpusat, namun pendekatan **PRD + UX Skill** menghasilkan 5 dokumen spesifikasi tambahan yang merinci token desain mode terang/gelap (terlihat pada tombol *Tema*), perilaku state interaksi (termasuk *loading* dan tombol nonaktif), serta daftar pemeriksaan *acceptance criteria* yang terdokumentasi sehingga tata letak ringkasan dan informasi status lebih ringkas pada layar ponsel.
 
 ### Keterbatasan Perbandingan
 
-1. **Belum ada eksekusi *runtime* dan tangkapan layar:** Biner PHP dan MySQL tidak terpasang pada lingkungan lokal saat perbandingan ini ditulis, sehingga kedua aplikasi belum dapat dijalankan di peramban untuk mengambil tangkapan layar maupun menguji alur SQL secara langsung.
-2. **Belum ada hasil uji *usability* dengan pengguna:** Pengujian kepada minimal 3–5 peserta (`UXR-01` s.d. `UXR-10` / `UT-01` s.d. `UT-10`) belum dilakukan, sehingga aspek keterbacaan dan kepatuhan baru dibandingkan berdasarkan inspeksi struktur kode dan dokumen spesifikasi.
-3. **Metrik proses tidak tercatat:** Jumlah iterasi perbaikan dan waktu pengerjaan tidak dicatat selama pembuatan kedua repositori sehingga ditulis **tidak diukur**.
+1. **Belum ada hasil uji *usability* dengan pengguna:** Pengujian kepada minimal 3–5 peserta (`UXR-01` s.d. `UXR-10` / `UT-01` s.d. `UT-10`) belum dilakukan, sehingga aspek keterbacaan dan kepatuhan baru dibandingkan berdasarkan inspeksi kode, dokumen spesifikasi, dan tangkapan layar tampilan mobile.
+2. **Metrik proses tidak tercatat:** Jumlah iterasi perbaikan dan waktu pengerjaan tidak dicatat selama pembuatan kedua repositori sehingga ditulis **tidak diukur**.
 
 ---
 

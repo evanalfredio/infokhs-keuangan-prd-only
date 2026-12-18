@@ -5,6 +5,11 @@ Semua perubahan penting pada proyek **INFOKHS UMM – Modul Keuangan** akan dido
 Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.0.0/),
 dan proyek ini mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.2.2] - 2026-12-18
+
+### Ditambahkan
+- Tangkapan layar berdampingan (`docs/screenshots/prd-only.png` dan `docs/screenshots/prd-ux.png`) serta pembaruan tautan website live pada `README.md`.
+
 ## [0.2.1] - 2026-12-18
 
 ### Ditambahkan
