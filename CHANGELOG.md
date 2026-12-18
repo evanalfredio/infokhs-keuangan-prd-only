@@ -5,6 +5,11 @@ Semua perubahan penting pada proyek **INFOKHS UMM – Modul Keuangan** akan dido
 Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.0.0/),
 dan proyek ini mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [0.2.1] - 2026-12-18
+
+### Ditambahkan
+- Bagian **16. Perbandingan PRD only vs PRD + UX Skill** pada `README.md` berdasarkan fakta langsung dari repositori `nfokhs-keuangan-prd-only` dan `infokhs-keuangan-prd-ux` (tabel metrik, slot 2 tangkapan layar berdampingan, kesimpulan 1 paragraf, dan keterbatasan perbandingan).
+
 ## [0.2.0] - 2026-12-18
 
 ### Ditambahkan
